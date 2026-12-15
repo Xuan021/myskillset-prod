@@ -9,3 +9,5 @@
 
 ## 上线前要改的地方（在 index.html 最底部 footer）
 - WhatsApp 号码、Email
+
+trigger
