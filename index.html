@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lim Xuan · 作品与能力简介</title>
+<meta name="description" content="Lim Xuan：品牌官网、Python 自动化、AI 流程、Inkscape 视觉设计与项目管理。吉隆坡，兼职接案。">
+<style>
+  :root{
+    --navy:#0b1f3f; --navy-2:#14305c; --orange:#f05a2b; --gold:#c9a24a;
+    --ink:#1c2433; --muted:#5d6678; --line:#e4e7ee; --bg:#f7f6f2; --card:#ffffff;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7;
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC","Segoe UI",sans-serif;}
+  a{color:var(--navy-2)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+
+  /* hero */
+  header.hero{background:var(--navy);color:#fff;padding:72px 0 64px;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,rgba(240,90,43,.35),rgba(240,90,43,0) 70%)}
+  .eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:var(--gold);margin:0 0 14px}
+  h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.2;margin:0 0 14px;font-weight:700}
+  h1 span{color:var(--orange)}
+  .lead{font-size:1.1rem;color:#d5dcea;max-width:640px;margin:0 0 26px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+  .chips li{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 14px;font-size:.88rem;color:#e8edf7}
+  nav.top{margin-top:30px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.92rem}
+  nav.top a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:2px}
+  nav.top a:hover{border-color:var(--orange)}
+
+  section{padding:56px 0 8px}
+  h2{font-size:1.55rem;margin:0 0 6px;color:var(--navy)}
+  h2::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--orange);margin-right:10px;vertical-align:middle;position:relative;top:-2px}
+  .sub{color:var(--muted);margin:0 0 22px;max-width:680px}
+
+  /* table */
+  .table-scroll{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:.96rem}
+  th,td{text-align:left;padding:14px 16px;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:var(--navy);color:#fff;font-weight:600;font-size:.86rem;letter-spacing:.04em}
+  tr:last-child td{border-bottom:0}
+  td:first-child{font-weight:650;color:var(--navy);white-space:nowrap}
+  td small{color:var(--muted)}
+
+  /* cards */
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .card h3{margin:0 0 6px;font-size:1.05rem;color:var(--navy)}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .card ul{margin:8px 0 0;padding-left:1.1em;color:var(--muted);font-size:.95rem}
+
+  /* stats */
+  .stat{background:var(--navy);color:#fff;border-radius:var(--radius);padding:20px 22px}
+  .stat b{display:block;font-size:2rem;line-height:1.1}
+  .stat span{font-size:.85rem;color:#c3cde0}
+  .stat:nth-child(1) b{color:#8db4ff}.stat:nth-child(2) b{color:#c9a0ff}
+  .stat:nth-child(3) b{color:#6fd3b6}.stat:nth-child(4) b{color:#ffb070}
+  .note{background:#fff7ef;border:1px solid #f6dcc3;border-radius:12px;padding:12px 16px;font-size:.92rem;color:#6b4a2b;margin-top:16px}
+
+  /* gallery */
+  .tile{border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;background:var(--card)}
+  .tile .stage{display:flex;align-items:center;justify-content:center;padding:28px;min-height:190px}
+  .tile .stage.dark{background:var(--navy)}
+  .tile .stage.white{background:#fff}
+  .tile img{max-width:100%;max-height:150px;height:auto}
+  .tile .cap{padding:12px 16px;font-size:.88rem;color:var(--muted);border-top:1px solid var(--line)}
+  .tile.wide{grid-column:1/-1}
+  .tile.wide img{max-height:120px}
+  .cards-row{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));max-width:620px}
+  .cards-row img{width:100%;height:auto;border-radius:20px;display:block;box-shadow:0 8px 24px rgba(11,31,63,.14)}
+  .cards-row figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+  figure{margin:0}
+  h3.group{margin:34px 0 12px;font-size:1.05rem;color:var(--navy)}
+
+  .timeline{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+  .timeline li{position:relative;padding:0 0 20px 22px}
+  .timeline li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--orange);border:2px solid var(--bg)}
+  .timeline b{color:var(--navy)}
+  .timeline span{display:block;color:var(--muted);font-size:.95rem}
+
+  footer{margin-top:64px;background:var(--navy);color:#cfd8ea;padding:40px 0 48px}
+  footer h2{color:#fff}
+  footer a{color:#fff}
+  footer .fine{margin-top:26px;font-size:.82rem;color:#93a2c0;max-width:760px}
+  @media (max-width:640px){
+    .table-scroll{border:0;background:transparent;overflow:visible}
+    table,tbody,tr,td{display:block;min-width:0;width:100%}
+    thead{display:none}
+    tr{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px}
+    td{border:0;padding:4px 0;white-space:normal}
+    td:first-child{font-size:1.02rem}
+    td[data-label]::before{content:attr(data-label);display:block;font-size:.74rem;letter-spacing:.06em;color:var(--orange);margin-top:6px}
+  }
+  @media (max-width:560px){header.hero{padding:52px 0 48px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Portfolio · Kuala Lumpur, Malaysia</p>
+    <h1>Lim Xuan<br><span>流程 × 技术 × 美感</span></h1>
+    <p class="lead">上市公司 5 年以上的项目与合规经验，加上自己动手做网站、自动化和视觉设计。我能把一个小项目从需求拆到上线，也能补上团队缺的那一块。</p>
+    <ul class="chips">
+      <li>品牌官网 / Landing page</li>
+      <li>Python 自动化</li>
+      <li>AI 流程化</li>
+      <li>Inkscape 向量设计</li>
+      <li>PM · ISO · ESG</li>
+    </ul>
+    <nav class="top" aria-label="页面导航">
+      <a href="#skills">能力总览</a>
+      <a href="#experience">工作经验</a>
+      <a href="#seo">SEO 实战</a>
+      <a href="#design">设计作品</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="skills">
+    <h2>能力总览</h2>
+    <p class="sub">每一项都对应能看到的成品或实际案例。</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>领域</th><th>我能做什么</th><th>作品 / 证据</th></tr></thead>
+        <tbody>
+          <tr><td>网站与 SEO / GEO</td>
+            <td data-label="我能做什么">用 GitHub + Cloudflare Pages 搭官网与 landing page；站内 SEO、结构化数据与 AI 搜索（GEO）基础设置。</td>
+            <td data-label="作品 / 证据">诊所官网上线；Search Console 数据（见下方）</td></tr>
+          <tr><td>Python 自动化</td>
+            <td data-label="我能做什么">GitHub Actions 定时任务、批量处理、数据整理与图表输出。</td>
+            <td data-label="作品 / 证据">每日内容自动生成、YouTube 转 Shorts、指数季节性图表</td></tr>
+          <tr><td>视觉设计</td>
+            <td data-label="我能做什么">用 Inkscape 做向量图：logo 复刻、品牌图形、人物字卡。</td>
+            <td data-label="作品 / 证据">下方「设计作品」</td></tr>
+          <tr><td>短视频制作</td>
+            <td data-label="我能做什么">自制 reels 剪片工具：品牌介绍、地点主题片、口播字幕重剪。</td>
+            <td data-label="作品 / 证据">Daily Word 每日短片</td></tr>
+          <tr><td>AI 流程化</td>
+            <td data-label="我能做什么">把公司流程变成 AI 可跑的步骤：永续报告书编制、IP 稳定化输出，并保留人工审批关卡。</td>
+            <td data-label="作品 / 证据">GitHub Forest（Claude Code + Issues/PR 审批）</td></tr>
+          <tr><td>项目管理与合规</td>
+            <td data-label="我能做什么">需求拆解、进度与沟通；ISO 14001 / 50001 独立处理；ESG 框架（GRI、SASB、TCFD、TNFD、IFRS S1/S2）。</td>
+            <td data-label="作品 / 证据">上市公司 5 年以上</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>工作经验</h2>
+    <p class="sub">在 cloud 公司全职，远端工作，常与东南亚各国同事协作。</p>
+    <ul class="timeline">
+      <li><b>上市公司 · 5 年以上</b>
+        <span>熟悉大公司的流程、合规要求和跨部门协作；2025 年 6 月起转到马来西亚办公室，全远端。</span></li>
+      <li><b>公司 PM 角色</b>
+        <span>负责项目进度、需求对齐和跨团队沟通。</span></li>
+      <li><b>ISO 独立处理</b>
+        <span>ISO 14001（环境）与 ISO 50001（能源）认证顾问，从头到尾自己负责。</span></li>
+      <li><b>ESG / 永续揭露</b>
+        <span>熟悉主流框架与法规，能用 AI 把编制流程标准化。</span></li>
+      <li><b>语言</b>
+        <span>中文（简 / 繁）、English、Manglish，能直接对华语与英语客户沟通。</span></li>
+    </ul>
+  </section>
+
+  <section id="seo">
+    <h2>实战案例：Alife Chiro 官网 SEO</h2>
+    <p class="sub">为一家本地诊所搭建官网并追踪搜索表现。数据来自 Google Search Console（Web 搜索，2026-10-05 至 2026-12-09）。</p>
+    <div class="grid g4">
+      <div class="stat"><b>135</b><span>总点击 Total clicks</span></div>
+      <div class="stat"><b>3.23k</b><span>总曝光 Impressions</span></div>
+      <div class="stat"><b>4.2%</b><span>平均点击率 CTR</span></div>
+      <div class="stat"><b>11.7</b><span>平均排名 Avg. position</span></div>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>我做了什么</h3>
+        <ul>
+          <li>官网搭建与上线</li>
+          <li>建立并验证 Search Console，持续追踪搜索表现</li>
+          <li>加入 Breadcrumb 结构化数据，已被 Google 识别</li>
+        </ul></div>
+      <div class="card"><h3>目前的状态</h3>
+        <p>平均排名在第 1 页末端到第 2 页之间，数字仍在起步阶段。下一步是优化内容结构与 GEO（让 AI 搜索更容易引用），目标是把排名推进首页。</p></div>
+    </div>
+  </section>
+
+  <section id="design">
+    <h2>设计作品</h2>
+    <p class="sub">全部用 Inkscape 手工绘制向量图，注重比例、间距和配色细节。</p>
+
+    <h3 class="group">Logo 向量复刻</h3>
+    <div class="grid g2">
+      <div class="tile wide"><div class="stage white"><img src="assets/logotype-dark.png" alt="诊所 logotype 向量复刻，深蓝配橙红点缀，白底版"></div>
+        <div class="cap">Logotype 向量复刻 · 深色版（白底使用）</div></div>
+      <div class="tile wide"><div class="stage dark"><img src="assets/logotype-light.png" alt="诊所 logotype 向量复刻，浅色版，深蓝底使用"></div>
+        <div class="cap">Logotype 向量复刻 · 浅色版（深色底使用）</div></div>
+      <div class="tile"><div class="stage white"><img src="assets/logo-icon-dark.png" alt="图标深色版"></div>
+        <div class="cap">图标 · 深色版</div></div>
+      <div class="tile"><div class="stage dark"><img src="assets/logo-icon-light.png" alt="图标浅色版"></div>
+        <div class="cap">图标 · 浅色版</div></div>
+      <div class="tile"><div class="stage white"><img src="assets/logo-icon-square.png" alt="Google Ads 用的方形图标"></div>
+        <div class="cap">Google Ads 方形图标（1200 × 1200 原尺寸）</div></div>
+    </div>
+
+    <h3 class="group">人物介绍字卡</h3>
+    <div class="cards-row">
+      <figure><img src="assets/card-1.png" alt="医师人物字卡：橙色渐变背景、圆角卡片、名字与职衔标签" loading="lazy">
+        <figcaption>人物字卡 · 医师介绍</figcaption></figure>
+      <figure><img src="assets/card-2.png" alt="医师人物字卡：与上一张同一系列的版型" loading="lazy">
+        <figcaption>同系列版型，可快速套用到更多成员</figcaption></figure>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>联系我</h2>
+    <p>有官网、自动化、视觉或流程方面的 overflow，欢迎直接说需求，我会先帮你拆清楚范围和报价。</p>
+    <p>
+      WhatsApp：<a href="https://wa.me/60000000000">【在此填写号码】</a><br>
+      Email：<a href="mailto:you@example.com">【在此填写邮箱】</a>
+    </p>
+    <p class="fine">客户作品仅作能力展示，版权与商标归原客户所有。数据截至 2026 年 12 月 9 日。</p>
+  </div>
+</footer>
+
+</body>
+</html>
